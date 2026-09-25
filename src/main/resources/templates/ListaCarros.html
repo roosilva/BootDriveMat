@@ -33,6 +33,11 @@
                         <td th:text="${carro.id}"></td>
                         <td th:text="${carro.placa}"></td>
                     </tr>
+
+                    <tr th:each="carroBD : ${carrosRepository}">
+                        <td th:text="${carroBD.id}"></td>
+                        <td th:text="${carroBD.placa}"></td>
+                    </tr>
                     
                 </tbody>
             </table>
