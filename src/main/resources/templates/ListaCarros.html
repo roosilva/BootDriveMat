@@ -15,28 +15,42 @@
             <h1 class="card-title">Lista de Carros Cadastrados - Roosevelt Silva</h1>
         </div>
         <div class="card-body">
+
+            <form method="POST" th:object="${carro}" th:action="@{/carros}" style="margin: 20px 0">
+
+                <div class="d-flex align-items-center gap-2">
+                    <input type="text" class="form-control" placeholder="Placa" th:field="*{placa}"
+                        style="max-width: 200px;" />
+
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+
+            </form>
+
             <table class="table">
                 <thead>
                     <tr>
                         <th>#</th>
                         <th>Placa</th>
+                        <th>EDITAR</th>
+                        <th>DELETAR</th>
                     </tr>
                 </thead>
                 <tbody>
-                    
-                    <tr>
-                        <td>0</td>
-                        <td>HSC-3456</td>
-                    </tr>
 
                     <tr th:each="carro : ${carros}">
                         <td th:text="${carro.id}"></td>
                         <td th:text="${carro.placa}"></td>
-                    </tr>
 
-                    <tr th:each="carroBD : ${carrosRepository}">
-                        <td th:text="${carroBD.id}"></td>
-                        <td th:text="${carroBD.placa}"></td>
+                        <td> <a class="btn btn-primary" th:href="@{/carro/{id}(id=${carro.id})}">
+                                Editar
+                            </a>
+                        </td>
+                        <td> <a class="btn btn-danger" th:href="@{/carro/deletar/{id}(id=${carro.id})}">
+                                Excluir
+                            </a>
+                        </td>
+                        
                     </tr>
                     
                 </tbody>
